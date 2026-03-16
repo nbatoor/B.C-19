@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body{font-family:Arial;text-align:center;background:#eef;}
+button{padding:10px;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<h2>Async Await Example</h2>
+<button onclick="showNumber()">Get Number</button>
+<p id="result"></p>
+
+<script>
+
+// async function that returns a number after 2 seconds
+function getNumber(){
+  return new Promise(resolve=>{
+    setTimeout(()=> resolve(Math.floor(Math.random()*10)),2000);
+  });
+}
+
+// function that waits for the result
+async function showNumber(){
+  document.getElementById("result").innerText="Loading...";
+  let num = await getNumber();
+  document.getElementById("result").innerText="Number: " + num;
+}
+
+</script>
+
+</body>
+</html>
